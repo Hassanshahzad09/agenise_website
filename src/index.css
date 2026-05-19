@@ -1,0 +1,537 @@
+/* ============================================================
+   AGENISE — Global Stylesheet
+   Design System: Apple-level spacing, glassmorphism, AI aesthetics
+   ============================================================ */
+
+/* ─── Section-specific styles (must precede @tailwind) ─── */
+@import './styles/hero.css';
+@import './styles/sections.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts already loaded in index.html ─── */
+
+/* ─────────────────────────────────────────────────
+   LAYER: BASE — CSS Custom Properties & Resets
+───────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Brand */
+    --color-brand-purple:       #6366F1;
+    --color-brand-purple-light: #818CF8;
+    --color-brand-purple-dark:  #4F46E5;
+    --color-brand-blue:         #38BDF8;
+    --color-brand-blue-light:   #7DD3FC;
+
+    /* Surfaces */
+    --surface-0: #000000;
+    --surface-1: #080808;
+    --surface-2: #0F0F0F;
+    --surface-3: #141414;
+
+    /* Ink */
+    --ink-primary:   rgba(255, 255, 255, 0.95);
+    --ink-secondary: rgba(255, 255, 255, 0.65);
+    --ink-tertiary:  rgba(255, 255, 255, 0.40);
+
+    /* Glass */
+    --glass-bg:     rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-blur:   20px;
+
+    /* Spacing rhythm */
+    --section-padding: 120px;
+    --container-width: 1280px;
+    --container-px:    clamp(1.25rem, 5vw, 2.5rem);
+
+    /* Easing */
+    --ease-premium:  cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-spring:   cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-entrance: cubic-bezier(0.0, 0.0, 0.2, 1);
+
+    /* Timing */
+    --dur-fast:    150ms;
+    --dur-base:    250ms;
+    --dur-slow:    400ms;
+    --dur-slower:  600ms;
+    --dur-slowest: 800ms;
+  }
+
+  /* ── Universal Box Sizing & GPU Hints ─────────── */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing:  antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'kern' 1;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    line-height: 1.625;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  /* ── Focus States (WCAG 2.1 AA) ───────────────── */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-purple);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ── Reduced Motion Support ────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ── Selection ─────────────────────────────────── */
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.35);
+    color: #fff;
+  }
+
+  /* ── Scrollbar ─────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.25);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+  }
+
+  /* ── Typography Scale Defaults ─────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Satoshi', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #0F172A;
+  }
+
+  p {
+    color: #64748B;
+    line-height: 1.7;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img, video {
+    max-width: 100%;
+    display: block;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   LAYER: COMPONENTS — Reusable Design Patterns
+───────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Container ─────────────────────────────────── */
+  .container-agenise {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-px);
+  }
+
+  /* ── Section Spacing & Card Stacking ───────────────────────────── */
+  .section {
+    padding-top: clamp(64px, 8vw, 120px);
+    padding-bottom: clamp(64px, 8vw, 120px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 -15px 40px -10px rgba(0, 0, 0, 0.08);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+  }
+
+  /* Reset the first section (Hero) so it doesn't have the rounded top */
+  #hero, .section:first-of-type {
+    border-radius: 0;
+    box-shadow: none;
+    border-top: none;
+    z-index: 1;
+  }
+
+  /* ── Glass Card ────────────────────────────────── */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  .glass-lg {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-purple {
+    background: rgba(99, 102, 241, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(99, 102, 241, 0.20);
+    box-shadow:
+      0 8px 32px rgba(99, 102, 241, 0.12),
+      inset 0 1px 0 rgba(99, 102, 241, 0.15);
+  }
+
+  /* ── Gradient Text ─────────────────────────────── */
+  .text-gradient {
+    background: linear-gradient(135deg, #6366F1 0%, #38BDF8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
+  }
+
+  .text-gradient-white {
+    background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
+  }
+
+  /* ── Gradient Borders ──────────────────────────── */
+  .border-gradient {
+    position: relative;
+    border-radius: inherit;
+  }
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.6), rgba(56,189,248,0.3));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ── Noise Overlay ─────────────────────────────── */
+  .noise-overlay {
+    position: relative;
+  }
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* ── Tag / Badge ───────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-purple {
+    @apply badge;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #818CF8;
+  }
+
+  .badge-blue {
+    @apply badge;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.20);
+    color: #7DD3FC;
+  }
+
+  /* ── Glow Orb ──────────────────────────────────── */
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  .orb-purple {
+    @apply orb;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.35) 0%, transparent 70%);
+  }
+
+  .orb-blue {
+    @apply orb;
+    background: radial-gradient(ellipse, rgba(56,189,248,0.25) 0%, transparent 70%);
+  }
+
+  /* ── Grid Background ───────────────────────────── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .dot-grid-bg {
+    background-image: radial-gradient(
+      rgba(255,255,255,0.08) 1px,
+      transparent 1px
+    );
+    background-size: 32px 32px;
+  }
+
+  /* ── Shimmer Loading ───────────────────────────── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.05) 25%,
+      rgba(255,255,255,0.12) 50%,
+      rgba(255,255,255,0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  /* ── Button Base ───────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.625rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    transition:
+      transform var(--dur-base) var(--ease-premium),
+      box-shadow var(--dur-base) var(--ease-premium),
+      background-color var(--dur-base) var(--ease-premium);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: scale(0.97) translateZ(0);
+  }
+
+  .btn-primary {
+    @apply btn;
+    background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+    color: white;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    box-shadow:
+      0 0 0 0 rgba(99,102,241,0),
+      0 4px 16px rgba(99,102,241,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px) scale(1.02) translateZ(0);
+    box-shadow:
+      0 0 40px rgba(99,102,241,0.25),
+      0 8px 24px rgba(99,102,241,0.30);
+  }
+
+  .btn-secondary {
+    @apply btn;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.90);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.20);
+    transform: translateY(-1px) translateZ(0);
+  }
+
+  .btn-ghost {
+    @apply btn;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.95);
+  }
+
+  /* ── Divider ───────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,0.10) 25%,
+      rgba(255,255,255,0.10) 75%,
+      transparent 100%
+    );
+  }
+
+  /* ── Stat Number ───────────────────────────────── */
+  .stat-number {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   LAYER: UTILITIES — Single-purpose helpers
+───────────────────────────────────────────────── */
+@layer utilities {
+  /* GPU acceleration */
+  .gpu {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  /* Hide scrollbar visually */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Full bleed */
+  .full-bleed {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  /* Clamp helpers */
+  .text-clamp-hero {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .text-clamp-section {
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .text-clamp-subheading {
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  /* Aspect ratios */
+  .aspect-golden { aspect-ratio: 1.618 / 1; }
+  .aspect-video  { aspect-ratio: 16 / 9; }
+  .aspect-square { aspect-ratio: 1 / 1; }
+
+  /* Truncate with custom lines */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Inset shadow top (depth effect) */
+  .inset-top {
+    box-shadow: inset 0 8px 24px rgba(0,0,0,0.30);
+  }
+
+  /* Glassmorphism utilities */
+  .blur-xs  { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .blur-sm  { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .blur-md  { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .blur-lg  { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .blur-xl  { backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); }
+  .blur-2xl { backdrop-filter: blur(48px); -webkit-backdrop-filter: blur(48px); }
+}
